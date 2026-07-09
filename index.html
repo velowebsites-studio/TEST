@@ -53,7 +53,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* Prevents fixed header from overlapping sections */
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -241,7 +241,6 @@ img {
   transition: color var(--transition-normal);
 }
 
-/* Hover underline for standard links, but not for the button */
 .nav-links a:not(.btn-primary)::after {
   content: '';
   position: absolute;
@@ -682,9 +681,11 @@ img {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 100%; /* Changed to 100% for full mobile coverage */
+    width: 75%; 
+    max-width: 350px;
     height: 100vh;
-    background-color: var(--color-dark); /* Dark background */
+    background-color: var(--color-dark);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5); 
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -696,14 +697,16 @@ img {
     right: 0;
   }
   
-  /* CRITICAL FIX: Ensure mobile menu text stays white even if navbar is scrolled */
   .navbar.scrolled .nav-links a:not(.btn-primary) {
     color: var(--color-light); 
   }
 
-  /* CRITICAL FIX: Ensure the button text stays readable on mobile */
   .navbar.scrolled .nav-links a.btn-primary {
     color: var(--color-light); 
+  }
+  
+  .navbar.scrolled .mobile-menu-btn.active .bar {
+    background-color: var(--color-light);
   }
   
   .hero-content h1 {
@@ -718,7 +721,6 @@ img {
     grid-template-columns: 1fr;
   }
 }
-
 </style>
 </head>
 <body>
