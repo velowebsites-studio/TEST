@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDH Developments | We Exist To Build Great Things</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+/* ==========================================================================
+   Design Tokens & Variables
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-primary: #D32F2F; 
+  --color-primary-dark: #B71C1C;
+  --color-dark: #121212;
+  --color-dark-lighter: #1E1E1E;
+  --color-light: #FFFFFF;
+  --color-gray-100: #F5F5F5;
+  --color-gray-300: #E0E0E0;
+  --color-gray-600: #757575;
+  
+  /* Typography */
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Prevents fixed header from overlapping sections */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* ==========================================================================
+   Typography Utilities
+   ========================================================================== */
+.text-center { text-align: center; }
+.text-primary { color: var(--color-primary); }
+.text-light { color: var(--color-light); }
+
+.heading-xl {
+  font-size: clamp(3rem, 8vw, 6rem);
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.heading-lg {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-transform: uppercase;
+}
+
+.heading-md {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.subtitle {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 300;
+  color: var(--color-gray-600);
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-light);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-dark);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-normal);
+  z-index: -1;
+}
+
+.btn-primary:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-light);
+  border: 2px solid var(--color-light);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--space-md) 0;
+  z-index: 100;
+  transition: all var(--transition-normal);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar.scrolled {
+  background-color: var(--color-light);
+  padding: var(--space-sm) 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border-bottom: none;
+}
+
+.navbar.scrolled .logo,
+.navbar.scrolled .nav-links a:not(.btn-primary),
+.navbar.scrolled .mobile-menu-btn {
+  color: var(--color-dark);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--color-light);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transition: color var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  color: var(--color-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--color-light);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  transition: color var(--transition-normal);
+}
+
+/* Hover underline for standard links, but not for the button */
+.nav-links a:not(.btn-primary)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-fast);
+}
+
+.nav-links a:not(.btn-primary):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 24px;
+  position: relative;
+  z-index: 101;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mobile-menu-btn .bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-light);
+  border-radius: 3px;
+  transition: all 0.3s ease-in-out;
+  transform-origin: left center;
+}
+
+.navbar.scrolled .mobile-menu-btn .bar {
+  background-color: var(--color-dark);
+}
+
+.mobile-menu-btn.active .bar:nth-child(1) {
+  transform: rotate(45deg);
+  width: 34px;
+}
+
+.mobile-menu-btn.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-btn.active .bar:nth-child(3) {
+  transform: rotate(-45deg);
+  width: 34px;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-dark);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  transform: scale(1.1);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero.loaded .hero-bg {
+  transform: scale(1);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  color: var(--color-light);
+  max-width: 800px;
+  padding-top: var(--space-xl);
+}
+
+.hero-content h1 {
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero-content h1 span {
+  display: block;
+  color: var(--color-primary);
+}
+
+.hero-content p {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 300;
+  margin-bottom: var(--space-lg);
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* General Section Styling */
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-dark {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+.section-gray {
+  background-color: var(--color-gray-100);
+}
+
+.section-header {
+  margin-bottom: var(--space-lg);
+  max-width: 800px;
+}
+
+.section-header .tag {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+  font-size: 0.875rem;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 4px;
+}
+
+/* About Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about-text h2 {
+  margin-bottom: var(--space-md);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--color-gray-600);
+  margin-bottom: var(--space-md);
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.stat-item h3 {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+.stat-item p {
+  font-weight: 600;
+  color: var(--color-dark);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+.about-image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  border-top: 4px solid var(--color-primary);
+  border-left: 4px solid var(--color-primary);
+  z-index: 1;
+}
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border-bottom: 4px solid var(--color-primary);
+  border-right: 4px solid var(--color-primary);
+  z-index: 1;
+}
+
+/* Portfolio / Projects */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 0;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background-color: var(--color-dark);
+  cursor: pointer;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  opacity: 0.8;
+}
+
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--space-md);
+  background: linear-gradient(to top, rgba(18,18,18,1) 0%, transparent 100%);
+  color: var(--color-light);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio-overlay h3 {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+.portfolio-overlay p {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-top: 5px;
+}
+
+/* CTA / Contact Section */
+.cta-section {
+  position: relative;
+  padding: var(--space-xl) 0;
+  background-color: var(--color-primary);
+  color: var(--color-light);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+}
+
+.cta-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.contact-card {
+  background: rgba(255,255,255,0.1);
+  padding: var(--space-md);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+}
+
+.contact-card h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-xs);
+  opacity: 0.8;
+}
+
+.contact-card p, .contact-card a {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-light);
+  transition: opacity var(--transition-fast);
+}
+
+.contact-card a:hover {
+  opacity: 0.8;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  padding: var(--space-lg) 0 var(--space-md);
+  border-top: 5px solid var(--color-primary);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-col h4 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-light);
+}
+
+.footer-col p, .footer-col a {
+  color: var(--color-gray-300);
+  font-size: 0.9rem;
+  line-height: 2;
+  display: block;
+}
+
+.footer-col a:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--color-gray-600);
+}
+
+/* ==========================================================================
+   Animations & Utilities
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-image {
+    order: -1;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%; /* Changed to 100% for full mobile coverage */
+    height: 100vh;
+    background-color: var(--color-dark); /* Dark background */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right var(--transition-normal);
+    z-index: 99;
+  }
+  
+  .nav-links.active {
+    right: 0;
+  }
+  
+  /* CRITICAL FIX: Ensure mobile menu text stays white even if navbar is scrolled */
+  .navbar.scrolled .nav-links a:not(.btn-primary) {
+    color: var(--color-light); 
+  }
+
+  /* CRITICAL FIX: Ensure the button text stays readable on mobile */
+  .navbar.scrolled .nav-links a.btn-primary {
+    color: var(--color-light); 
+  }
+  
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .section {
+    padding: var(--space-lg) 0;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                LDH <span>Developments</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">Who We Are</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Our Work</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-bg" style="background-image: url('IMG_5959.jpeg');"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1 class="heading-xl">Building <span>Excellence.</span></h1>
+                <p>Delivering high-quality construction services with unmatched precision and dedication. We take pride in building the spaces where communities thrive.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View Our Work</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section section-gray" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <span class="tag">Who We Are</span>
+                    <h2 class="heading-lg">Committed To Quality Construction.</h2>
+                    <p>At LDH Developments, we believe in doing things right the first time. Our core values are centered around integrity, unparalleled craftsmanship, and building lasting relationships with our clients.</p>
+                    <p>We are dedicated to taking on challenging projects and turning visions into reality. From concept to completion, we operate with an "ever forward" mentality, ensuring every detail meets the highest standard.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Dedication</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>A+</h3>
+                            <p>Quality Craftsmanship</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image reveal delay-1">
+                    <img src="IMG_5925.jpeg" alt="LDH Developments Team at Work">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="tag">Our Work</span>
+                <h2 class="heading-lg">Featured Projects</h2>
+                <p class="subtitle">A showcase of our recent craftsmanship and structural achievements.</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item reveal">
+                <img src="IMG_5957.jpeg" alt="Construction Project 1">
+                <div class="portfolio-overlay">
+                    <h3>Project Overview</h3>
+                    <p>View Details</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item reveal delay-1">
+                <img src="IMG_5998.jpeg" alt="Construction Project 2">
+                <div class="portfolio-overlay">
+                    <h3>Structural Framing</h3>
+                    <p>View Details</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item reveal delay-2">
+                <img src="IMG_6006.jpeg" alt="Construction Project 3">
+                <div class="portfolio-overlay">
+                    <h3>Custom Build</h3>
+                    <p>View Details</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <img src="IMG_5962.jpeg" alt="Construction Project 4">
+                <div class="portfolio-overlay">
+                    <h3>Renovation Works</h3>
+                    <p>View Details</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal delay-1">
+                <img src="IMG_5996.jpeg" alt="Construction Project 5">
+                <div class="portfolio-overlay">
+                    <h3>Exterior Finish</h3>
+                    <p>View Details</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="heading-lg">Ready to build something great?</h2>
+                <p class="subtitle" style="color: white; opacity: 0.9;">Contact us today to discuss your next construction project.</p>
+                
+                <div class="contact-info-grid">
+                    <div class="contact-card">
+                        <h4>Call Us</h4>
+                        <p><a href="tel:+14179919008">(417) 991-9008</a></p>
+                    </div>
+                    <div class="contact-card">
+                        <h4>Email</h4>
+                        <p><a href="mailto:LoganHarrison72775@gmail.com">LoganHarrison72775@gmail.com</a></p>
+                    </div>
+                    <div class="contact-card">
+                        <h4>Location</h4>
+                        <p>Lake Ozarks MO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="font-size: 1.5rem; margin-bottom: 1rem;">
+                        LDH <span>Developments</span>
+                    </a>
+                    <p style="max-width: 300px;">We exist to build great things. Delivering quality construction services with integrity and forward-thinking solutions.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#about">Who We Are</a>
+                    <a href="#projects">Our Work</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LDH Developments. All rights reserved.</p>
+                <p>Designed for Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+            });
+        });
+    }
+
+    // Sticky Navbar on Scroll
+    const navbar = document.getElementById('navbar');
+    
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Intersection Observer for Scroll Animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    // Select all elements with the 'reveal' class
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach(el => {
+        observer.observe(el);
+    });
+
+    // Trigger hero load animation slightly after DOM load
+    setTimeout(() => {
+        const hero = document.getElementById('home');
+        if (hero) {
+            hero.classList.add('loaded');
+        }
+    }, 100);
+});
+</script>
+</body>
+</html>
