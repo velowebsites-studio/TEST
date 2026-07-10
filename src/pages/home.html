@@ -1,0 +1,444 @@
+    <!-- HERO SECTION -->
+    <section class="hero-bg relative flex items-center justify-center py-20 sm:py-28 overflow-hidden text-white">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Narrative Area -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-brand-accent/30 text-xs font-bold uppercase tracking-wider text-brand-steel">
+                        <i class="fa-solid fa-helmet-safety"></i> Sizewell Earthworks & Forestry Contracting
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] uppercase">
+                        Commercial Heavy <br>
+                        <span class="text-gradient-accent">Forestry & Groundworks</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Sizewell nuclear site approved & fully CPCS licensed operators. Providing direct, hassle-free heavy plant machinery, precise commercial stump clearances, and structural drainage trenching throughout Suffolk.
+                    </p>
+
+                    <!-- Fast Trust Checklist -->
+                    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto lg:mx-0 text-left pt-2">
+                        <div class="flex items-center gap-2 text-xs font-bold text-white">
+                            <i class="fa-solid fa-circle-check text-brand-accent text-lg"></i>
+                            <span>Fully Certified Operators</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-white">
+                            <i class="fa-solid fa-circle-check text-brand-accent text-lg"></i>
+                            <span>Suffolk-Wide Coverage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Narrative: The Frictionless Booking Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white/[0.06] backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/10 shadow-2xl space-y-5 text-left relative pulse-active">
+                        <div class="space-y-1">
+                            <span class="text-[9px] font-extrabold uppercase text-brand-steel tracking-widest bg-white/5 border border-brand-accent/30 px-2 py-0.5 rounded-full inline-block">30-Second Booking</span>
+                            <h3 class="text-xl font-display font-bold text-white uppercase">Request an On-Site Consultation</h3>
+                            <p class="text-xs text-slate-300">Skip the long forms. Drop your details below and our manager will call you back within 2 hours.</p>
+                        </div>
+
+                        <form id="heroCallbackForm" onsubmit="handleHeroFormSubmission(event)" class="space-y-4">
+                            <div>
+                                <label for="hero-name" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">Your Name *</label>
+                                <input type="text" id="hero-name" name="name" required class="w-full bg-white/10 border border-white/15 focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-all placeholder-slate-400" placeholder="e.g. Richard Evans">
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="hero-phone" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">Direct Phone Number *</label>
+                                    <input type="tel" id="hero-phone" name="phone" required class="w-full bg-white/10 border border-white/15 focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-all placeholder-slate-400" placeholder="e.g. 07423228118">
+                                </div>
+                                <div>
+                                    <label for="hero-location" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">Site Location *</label>
+                                    <input type="text" id="hero-location" name="location" required class="w-full bg-white/10 border border-white/15 focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-all placeholder-slate-400" placeholder="e.g. Sizewell Sector 3">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="hero-message" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">Brief Description of Site Work (Optional)</label>
+                                <input type="text" id="hero-message" name="message" class="w-full bg-white/10 border border-white/15 focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-all placeholder-slate-400" placeholder="e.g. 40 stumps to clear / drainage support needed">
+                            </div>
+
+                            <!-- Alert status panel -->
+                            <div id="formStatusBox" class="hidden p-4 rounded-xl text-xs font-bold transition-all duration-300">
+                                <span id="formStatusMsg"></span>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-brand-accent to-brand-sky hover:brightness-110 text-white font-extrabold py-4 rounded-xl uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>Request Free Site Call Back</span>
+                            </button>
+                        </form>
+
+                        <p class="text-[9px] text-slate-400 text-center">
+                            <i class="fa-solid fa-shield-halved text-brand-accent mr-1"></i> Data routed securely to our dispatch manager. No marketing spam.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST / CERTIFICATION STRIP -->
+    <section class="bg-brand-ink border-t border-white/10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            <div class="flex items-center gap-2 text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-certificate text-brand-accent"></i> CPCS Licensed Operators
+            </div>
+            <div class="flex items-center gap-2 text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-clock text-brand-accent"></i> 2-Hour Callback Response
+            </div>
+            <div class="flex items-center gap-2 text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-radiation text-brand-accent"></i> Sizewell Nuclear Site Approved
+            </div>
+            <div class="flex items-center gap-2 text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-location-dot text-brand-accent"></i> Suffolk-Wide Coverage
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE CONTRACTING SERVICES GRID -->
+    <section class="py-20 bg-brand-lightBg border-y border-brand-border" id="services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 reveal">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Our Services</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase">Heavy-Duty Site Operations</h2>
+                <p class="text-brand-slate text-sm">Providing straightforward, high-efficiency equipment hire and site preparation solutions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+
+                <!-- Service 1 -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover text-left relative overflow-hidden">
+                    <span class="absolute top-6 right-8 font-display text-5xl font-extrabold text-brand-lightBg select-none">01</span>
+                    <div class="space-y-4 relative">
+                        <div class="w-12 h-12 rounded-xl bg-brand-ink flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase tracking-wide">Commercial Stump Clearances</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Deep extraction of extensive root networks, massive tree stumps, and tangled organic debris. Fully prepped for subsequent structural works.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover text-left relative overflow-hidden">
+                    <span class="absolute top-6 right-8 font-display text-5xl font-extrabold text-brand-lightBg select-none">02</span>
+                    <div class="space-y-4 relative">
+                        <div class="w-12 h-12 rounded-xl bg-brand-ink flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase tracking-wide">Bulk Site Preparation</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Full clear-cutting, land clearing, and aggregate grading. Assuring precise layouts for commercial real estate developments and road expansions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover text-left relative overflow-hidden">
+                    <span class="absolute top-6 right-8 font-display text-5xl font-extrabold text-brand-lightBg select-none">03</span>
+                    <div class="space-y-4 relative">
+                        <div class="w-12 h-12 rounded-xl bg-brand-ink flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase tracking-wide">Utility Drainage Excavation</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Forming systematic, clean trenches matching specific slopes perfectly. Cooperating directly with civil engineers on pipe runs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="py-20 bg-white" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">About SH Contracting</span>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase mt-4">Sizewell-Based, Suffolk-Wide</h2>
+                </div>
+                <div class="lg:col-span-7 reveal space-y-4">
+                    <p class="text-brand-slate text-sm leading-relaxed">
+                        SH Contracting is a forestry and civil groundworks contractor based in and around Sizewell, Suffolk. We operate tracked excavators and heavy plant for stump clearance, bulk site preparation, and drainage excavation, working directly alongside civil engineers and site managers.
+                    </p>
+                    <p class="text-brand-slate text-sm leading-relaxed">
+                        We work as part of a wider contracting network on Suffolk sites &mdash; recent jobs have run alongside DMJ Drainage, GSM Contracting, and Tru Plant. Photos of that work are in the Recent Work section below.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center max-w-3xl mx-auto space-y-4 reveal">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">How It Works</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase">From Enquiry To Deployment</h2>
+                <p class="text-brand-slate text-sm">A straightforward process built for site managers who don't have time to chase quotes.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-14">
+                <div class="reveal text-left space-y-3">
+                    <div class="w-11 h-11 rounded-full bg-brand-ink text-brand-accent font-display font-extrabold flex items-center justify-center text-sm">1</div>
+                    <h3 class="font-display font-bold text-brand-charcoal uppercase text-sm tracking-wide">Enquire</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">Submit the 30-second callback form or ring our dispatch manager directly.</p>
+                </div>
+                <div class="reveal text-left space-y-3">
+                    <div class="w-11 h-11 rounded-full bg-brand-ink text-brand-accent font-display font-extrabold flex items-center justify-center text-sm">2</div>
+                    <h3 class="font-display font-bold text-brand-charcoal uppercase text-sm tracking-wide">Site Consultation</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">Our manager calls back within 2 hours to scope the site and requirements.</p>
+                </div>
+                <div class="reveal text-left space-y-3">
+                    <div class="w-11 h-11 rounded-full bg-brand-ink text-brand-accent font-display font-extrabold flex items-center justify-center text-sm">3</div>
+                    <h3 class="font-display font-bold text-brand-charcoal uppercase text-sm tracking-wide">Fixed Quote</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">A clear, written quote for the work, no hidden extras.</p>
+                </div>
+                <div class="reveal text-left space-y-3">
+                    <div class="w-11 h-11 rounded-full bg-brand-ink text-brand-accent font-display font-extrabold flex items-center justify-center text-sm">4</div>
+                    <h3 class="font-display font-bold text-brand-charcoal uppercase text-sm tracking-wide">Deploy</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">Certified operators and machinery arrive on the agreed schedule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AREAS WE COVER -->
+    <section class="py-20 bg-brand-ink text-white" id="areas">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 reveal">
+                <span class="text-xs font-bold text-brand-steel uppercase tracking-wider bg-white/5 border border-brand-accent/30 px-3 py-1.5 rounded-full inline-block">Areas We Cover</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold tracking-tight uppercase">Suffolk-Wide Deployment</h2>
+                <p class="text-slate-300 text-sm">Based in Sizewell, working across the wider Suffolk region.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-12">
+                <a href="areas/sizewell.html" class="reveal group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-accent/40 rounded-2xl p-6 text-center transition-all">
+                    <i class="fa-solid fa-location-dot text-brand-accent text-lg mb-2" aria-hidden="true"></i>
+                    <h3 class="font-display font-bold uppercase text-sm tracking-wide">Sizewell</h3>
+                </a>
+                <a href="areas/ipswich.html" class="reveal group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-accent/40 rounded-2xl p-6 text-center transition-all">
+                    <i class="fa-solid fa-location-dot text-brand-accent text-lg mb-2" aria-hidden="true"></i>
+                    <h3 class="font-display font-bold uppercase text-sm tracking-wide">Ipswich</h3>
+                </a>
+                <a href="areas/lowestoft.html" class="reveal group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-accent/40 rounded-2xl p-6 text-center transition-all">
+                    <i class="fa-solid fa-location-dot text-brand-accent text-lg mb-2" aria-hidden="true"></i>
+                    <h3 class="font-display font-bold uppercase text-sm tracking-wide">Lowestoft</h3>
+                </a>
+                <a href="areas/bury-st-edmunds.html" class="reveal group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-accent/40 rounded-2xl p-6 text-center transition-all">
+                    <i class="fa-solid fa-location-dot text-brand-accent text-lg mb-2" aria-hidden="true"></i>
+                    <h3 class="font-display font-bold uppercase text-sm tracking-wide">Bury St Edmunds</h3>
+                </a>
+                <a href="areas/felixstowe.html" class="reveal group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-accent/40 rounded-2xl p-6 text-center transition-all">
+                    <i class="fa-solid fa-location-dot text-brand-accent text-lg mb-2" aria-hidden="true"></i>
+                    <h3 class="font-display font-bold uppercase text-sm tracking-wide">Felixstowe</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL COMPLETED WORK PHOTO SHOWCASE -->
+    <section class="py-20 bg-brand-lightBg border-y border-brand-border" id="projects">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+            <div class="space-y-3 mb-12 reveal">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Real Case Chronicles</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase">Recent Work From The Field</h2>
+                <p class="text-brand-slate text-sm max-w-xl font-medium">Real operational photos from active SH Contracting job sites across Suffolk.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Project 1 -->
+                <div class="reveal bg-white rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/50 premium-shadow-hover">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="assets/job-cat330-dmj.jpg" alt="CAT 330 excavator loading a dumper on site for DMJ Drainage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-ink text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Sizewell Area
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Bulk material transport</span>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase">CAT 330 Material Feed</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Loading bulk dumpers on an active site for DMJ Drainage using precise bucket scoops.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="reveal bg-white rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/50 premium-shadow-hover">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="assets/job-stump-gsm.jpg" alt="Excavator clearing tree stumps and root debris in a field" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-ink text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Suffolk Farmland
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Commercial stump extraction</span>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase">Tree Stump Clearance</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            A completed stump extraction job, machine loaned courtesy of GSM Contracting.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="reveal bg-white rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/50 premium-shadow-hover">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="assets/job-volvo-trudrainage.jpg" alt="Volvo EC400 excavator cab view along a cleared access track" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-ink text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Sizewell Area
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Tracked excavation operation</span>
+                        <h3 class="text-base font-display font-bold text-brand-charcoal uppercase">Volvo EC400 Earthwork</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Tru Plant's Volvo EC400 moving dirt to form an access track for DMJ Drainage.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE FEEDBACK & REVIEW PORTAL -->
+    <section class="py-20 bg-white text-left" id="reviews-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12 reveal">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Review Center</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase">Client Review Ledger</h2>
+                <p class="text-brand-slate text-sm">Read feedback from our contracting network, or supply your own site report below.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+                <!-- Left Column: Submit New Review -->
+                <div class="reveal lg:col-span-5 bg-brand-lightBg p-6 sm:p-8 rounded-3xl border border-brand-border shadow-sm space-y-5">
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-display font-black text-brand-charcoal uppercase">Write a Review</h3>
+                        <p class="text-xs text-brand-slate">Your review is saved on this device and appears in the ledger to the right. It is not yet shared with other visitors.</p>
+                    </div>
+
+                    <form id="addReviewForm" onsubmit="handleReviewSubmission(event)" class="space-y-4">
+
+                        <!-- Interactive Star Rating Indicator -->
+                        <div>
+                            <label id="starRatingLabel" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-2">Select Star Rating *</label>
+                            <div class="flex items-center gap-2">
+                                <input type="hidden" id="selectedStarValue" value="5">
+                                <div class="flex gap-1.5 text-2xl" id="interactiveStarContainer" role="radiogroup" aria-labelledby="starRatingLabel">
+                                    <button type="button" onclick="setReviewRating(1)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(2)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(3)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(4)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="4 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(5)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="5 Stars"><i class="fa-solid fa-star"></i></button>
+                                </div>
+                                <span id="ratingCaptionDisplay" class="text-xs font-bold text-brand-slate ml-2">Excellent (5 Stars)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="review-author" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
+                            <input type="text" id="review-author" required class="w-full bg-white border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
+                        </div>
+
+                        <div>
+                            <label for="review-role" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Company / Project Role *</label>
+                            <input type="text" id="review-role" required class="w-full bg-white border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. DMJ Site Supervisor">
+                        </div>
+
+                        <div>
+                            <label for="review-comment" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Review Comments *</label>
+                            <textarea id="review-comment" required rows="3" class="w-full bg-white border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="Describe operator efficiency, site setup, or general support..."></textarea>
+                        </div>
+
+                        <!-- Feedback placeholder -->
+                        <div id="reviewSuccessBanner" class="hidden p-3 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                            <i class="fa-solid fa-circle-check mr-1.5"></i> Review successfully posted to ledger!
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-ink hover:bg-brand-charcoal text-white font-extrabold py-3 rounded-xl uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-brand-accent"></i>
+                            <span>Publish to Ledger</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Review Stream -->
+                <div class="reveal lg:col-span-7 space-y-4" id="ledgerReviewFeed">
+                    <!-- Cards are dynamically built via javascript below -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-brand-lightBg border-t border-brand-border" id="faq">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-12 reveal">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">FAQ</span>
+                <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-brand-charcoal tracking-tight uppercase">Common Questions</h2>
+            </div>
+
+            <div class="space-y-3 reveal">
+                <details class="faq-item bg-white border border-brand-border rounded-2xl p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-brand-charcoal text-sm list-none">
+                        How quickly can you respond to an enquiry?
+                        <i class="fa-solid fa-chevron-down faq-chevron text-brand-accent text-xs" aria-hidden="true"></i>
+                    </summary>
+                    <p class="text-brand-slate text-sm leading-relaxed mt-3">Our dispatch manager aims to call back within 2 hours of a callback request submitted through this site or a direct call to 07423228118.</p>
+                </details>
+                <details class="faq-item bg-white border border-brand-border rounded-2xl p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-brand-charcoal text-sm list-none">
+                        Are your operators certified?
+                        <i class="fa-solid fa-chevron-down faq-chevron text-brand-accent text-xs" aria-hidden="true"></i>
+                    </summary>
+                    <p class="text-brand-slate text-sm leading-relaxed mt-3">Yes, operators are CPCS licensed for the plant machinery we run on site.</p>
+                </details>
+                <details class="faq-item bg-white border border-brand-border rounded-2xl p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-brand-charcoal text-sm list-none">
+                        What areas do you cover?
+                        <i class="fa-solid fa-chevron-down faq-chevron text-brand-accent text-xs" aria-hidden="true"></i>
+                    </summary>
+                    <p class="text-brand-slate text-sm leading-relaxed mt-3">We're based in Sizewell and work across Suffolk, including Ipswich, Lowestoft, Bury St Edmunds, and Felixstowe. See <a href="#areas" class="text-brand-accent underline">Areas We Cover</a> above.</p>
+                </details>
+                <details class="faq-item bg-white border border-brand-border rounded-2xl p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-brand-charcoal text-sm list-none">
+                        What kind of work do you take on?
+                        <i class="fa-solid fa-chevron-down faq-chevron text-brand-accent text-xs" aria-hidden="true"></i>
+                    </summary>
+                    <p class="text-brand-slate text-sm leading-relaxed mt-3">Commercial stump clearance, bulk site preparation and land clearing, and utility drainage excavation. See <a href="#services" class="text-brand-accent underline">Services</a> above for details.</p>
+                </details>
+                <details class="faq-item bg-white border border-brand-border rounded-2xl p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-brand-charcoal text-sm list-none">
+                        How do I get a quote?
+                        <i class="fa-solid fa-chevron-down faq-chevron text-brand-accent text-xs" aria-hidden="true"></i>
+                    </summary>
+                    <p class="text-brand-slate text-sm leading-relaxed mt-3">Submit the callback form at the top of this page or call 07423228118 directly. We'll scope the site by phone and follow up with a written quote.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA BAND -->
+    <section class="bg-brand-ink text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,162,39,0.12),transparent_60%)] pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative reveal">
+            <h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight">Need Machinery On-Site This Week?</h2>
+            <p class="text-slate-300 text-sm max-w-xl mx-auto">Speak directly with our dispatch manager for immediate operator and equipment deployment.</p>
+            <a href="tel:07423228118" class="inline-flex items-center gap-3 bg-gradient-to-r from-brand-accent to-brand-sky hover:brightness-110 text-white font-extrabold text-sm tracking-wider uppercase py-4 px-8 rounded-xl transition-all shadow-lg">
+                <i class="fa-solid fa-phone"></i> Call 07423228118
+            </a>
+        </div>
+    </section>
+

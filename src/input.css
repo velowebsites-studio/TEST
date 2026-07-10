@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted variable fonts (subset to Latin) instead of pulling from Google's CDN on every load */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../fonts/inter-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('../fonts/sora-var.woff2') format('woff2');
+}
+
+html { scroll-padding-top: 6rem; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0B0F19;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 100;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.premium-shadow {
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 10px -1px rgba(15, 23, 42, 0.03);
+}
+.premium-shadow-hover {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.premium-shadow-hover:hover {
+  box-shadow: 0 24px 40px -12px rgba(8, 11, 19, 0.18), 0 10px 10px -5px rgba(8, 11, 19, 0.06);
+  transform: translateY(-4px);
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(37, 99, 235, 0.25); }
+  50% { border-color: rgba(37, 99, 235, 0.85); }
+}
+.pulse-active { animation: pulse-border 2.4s infinite; }
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.review-card-animate { animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.accent-divider { background: linear-gradient(90deg, transparent, #2563EB, transparent); height: 1px; }
+
+.header-scrolled { box-shadow: 0 8px 30px -12px rgba(8,11,19,0.25); }
+
+.text-gradient-accent {
+  background: linear-gradient(90deg, #60A5FA, #2563EB);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-bg { position: relative; }
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(8,11,19,0.88) 0%, rgba(8,11,19,0.94) 55%, rgba(8,11,19,1) 100%), url('../job-cat330-dmj.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Respect visitors who ask for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .pulse-active, .animate-pulse, .animate-bounce, .animate-spin {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto !important; }
+}
+
+/* Visible keyboard focus ring everywhere, since several interactive elements suppress the default */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* FAQ accordion */
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+.faq-chevron { transition: transform 0.25s ease; }
