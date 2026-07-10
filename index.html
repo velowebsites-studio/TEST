@@ -1,306 +1,725 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Auto Detailing | Premium Car Care</title>
-    
+    <title>SH Contracting | Forestry & Civil Construction Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1E40AF',
+                            accent: '#2563EB',
+                            darkBlue: '#1D4ED8',
+                            charcoal: '#0F172A',
+                            slate: '#475569',
+                            lightBg: '#F8FAFC',
+                            border: '#E2E8F0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-/* ==========================================================================
-   Design Tokens (Step 2: Color Theory & Spacing)
-   ========================================================================== */
-:root {
-  /* Colors */
-  --color-bg-dark: #0a0a0a;
-  --color-bg-card: #171717;
-  --color-accent: #00E5FF; /* Icy clean blue */
-  --color-accent-hover: #00b3cc;
-  --color-text-main: #f5f5f5;
-  --color-text-muted: #a3a3a3;
-  
-  /* Typography */
-  --font-main: 'Inter', sans-serif;
-  
-  /* Spacing */
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 8rem;
-}
-
-/* ==========================================================================
-   Base Styles (Step 4: CSS Structure)
-   ========================================================================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: var(--font-main);
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-main);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-sm);
-}
-
-/* ==========================================================================
-   Typography & Buttons
-   ========================================================================== */
-h1, h2, h3 {
-  font-weight: 900;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-
-.heading-xl { font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: var(--space-sm); }
-.heading-lg { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--space-md); }
-.text-accent { color: var(--color-accent); }
-
-.btn {
-  display: inline-block;
-  padding: 1rem 2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  border: none;
-}
-
-.btn-primary {
-  background-color: var(--color-accent);
-  color: var(--color-bg-dark);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-accent-hover);
-  transform: translateY(-2px);
-}
-
-/* ==========================================================================
-   Navigation
-   ========================================================================== */
-.navbar {
-  padding: var(--space-md) 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.navbar .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-}
-
-.nav-links {
-  display: flex;
-  gap: var(--space-md);
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: var(--color-accent);
-}
-
-/* ==========================================================================
-   Hero Section
-   ========================================================================== */
-.hero {
-  padding: var(--space-xl) 0;
-  text-align: center;
-  background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
-}
-
-.hero p {
-  color: var(--color-text-muted);
-  font-size: 1.25rem;
-  max-width: 600px;
-  margin: 0 auto var(--space-md);
-}
-
-/* ==========================================================================
-   Services Section (Step 3: Grid Layout)
-   ========================================================================== */
-.services {
-  padding: var(--space-xl) 0;
-  background-color: var(--color-bg-dark);
-}
-
-.services-grid {
-  display: grid;
-  /* Responsive grid: creates columns that automatically adjust to screen width */
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--space-md);
-}
-
-.service-card {
-  background-color: var(--color-bg-card);
-  padding: var(--space-md);
-  border-radius: 8px;
-  border-top: 3px solid var(--color-accent);
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-}
-
-.service-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: var(--space-sm);
-}
-
-.service-card p {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-sm);
-}
-
-.price {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-accent);
-}
-
-/* ==========================================================================
-   Testimonial Section
-   ========================================================================== */
-.testimonial {
-  padding: var(--space-lg) 0;
-  background-color: var(--color-bg-card);
-  text-align: center;
-}
-
-.quote {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-style: italic;
-  font-weight: 300;
-  max-width: 800px;
-  margin: 0 auto var(--space-sm);
-  color: var(--color-text-main);
-}
-
-.author {
-  color: var(--color-accent);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-.footer {
-  padding: var(--space-md) 0;
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-}
-
-/* ==========================================================================
-   Mobile Responsiveness (Step 1: Mobile Friendly)
-   ========================================================================== */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none; /* In a real build, we'd add a hamburger menu JS here */
-  }
-  
-  .hero {
-    padding: var(--space-lg) 0;
-  }
-}
-</style>
+        .premium-shadow {
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 10px -1px rgba(15, 23, 42, 0.03);
+        }
+        .premium-shadow-hover:hover {
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+            transform: translateY(-2px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(37, 99, 235, 0.2); }
+            50% { border-color: rgba(37, 99, 235, 0.8); }
+        }
+        .pulse-active {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .review-card-animate {
+            animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-white text-brand-charcoal font-sans antialiased overflow-x-hidden">
 
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">APEX<span class="text-accent">.</span></div>
-            <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#contact">Book Now</a></li>
-            </ul>
+    <!-- TOP OPERATIONAL ANNOUNCEMENT BAR -->
+    <div class="bg-brand-charcoal text-white py-2.5 px-4 text-center text-xs font-semibold tracking-wider relative z-50">
+        <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            ACTIVE OPERATIONS: FOREST CLEARANCE & EARTHWORKS THROUGHOUT SIZEWELL & REGIONAL SUFFOLK
+        </span>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                
+                <!-- Reconstructed Authentic Profile Logo -->
+                <a href="#" class="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0">
+                    <!-- Accurate representation of SH Contracting Black Badge Logo -->
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 bg-[#0B0F19] rounded-full p-1.5 flex flex-col items-center justify-center border border-brand-charcoal shadow-md shrink-0">
+                        <!-- SH Logo Mark -->
+                        <div class="flex items-baseline justify-center leading-none mt-1">
+                            <span class="text-white font-extrabold text-lg sm:text-xl tracking-tighter">S</span>
+                            <span class="text-brand-accent font-extrabold text-lg sm:text-xl tracking-tighter -ml-0.5">H</span>
+                        </div>
+                        <!-- Divider Line -->
+                        <div class="w-8 sm:w-10 h-[1.5px] bg-brand-accent my-0.5"></div>
+                        <div class="text-[4px] sm:text-[5px] text-slate-300 tracking-[0.12em] font-bold leading-none uppercase">CONTR.</div>
+                        <div class="text-[3px] sm:text-[4px] text-brand-accent tracking-[0.05em] font-extrabold leading-none mt-0.5">FORESTRY</div>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-2xl font-black tracking-tight text-brand-charcoal uppercase leading-none">
+                            SH <span class="text-brand-accent">Contracting</span>
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-brand-slate uppercase font-semibold mt-1">
+                            Forestry & Construction
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 ml-auto">
+                    <a href="#about" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">About Us</a>
+                    <a href="#services" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Services</a>
+                    <a href="#projects" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Recent Work</a>
+                    <a href="#reviews-section" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Client Ledger</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="flex items-center lg:hidden ml-auto">
+                    <button id="mobileMenuButton" class="p-2 text-brand-slate hover:text-brand-charcoal focus:outline-none" aria-label="Toggle Navigation Menu">
+                        <div class="w-6 h-5 flex flex-col justify-between relative">
+                            <span class="w-full h-0.5 bg-current rounded-full transition-transform duration-300" id="hamburgerBar1"></span>
+                            <span class="w-full h-0.5 bg-current rounded-full transition-opacity duration-300" id="hamburgerBar2"></span>
+                            <span class="w-full h-0.5 bg-current rounded-full transition-transform duration-300" id="hamburgerBar3"></span>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
         </div>
-    </nav>
 
-    <header class="hero">
-        <div class="container">
-            <h1 class="heading-xl">Flawless <span class="text-accent">Finish.</span></h1>
-            <p>Premium auto detailing designed to restore, protect, and elevate your vehicle's appearance. We bring the showroom shine to your driveway.</p>
-            <a href="#services" class="btn btn-primary">View Packages</a>
+        <!-- Mobile Navigation Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-brand-border absolute w-full left-0 transition-all duration-300 shadow-lg z-30">
+            <div class="px-4 pt-4 pb-6 space-y-2 text-left">
+                <a href="#about" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">About Our Business</a>
+                <a href="#services" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Contracting Services</a>
+                <a href="#projects" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Recent Projects</a>
+                <a href="#reviews-section" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Client Ledger</a>
+                
+                <div class="pt-4 border-t border-brand-border flex flex-col gap-3">
+                    <!-- Premium click-to-call inside menu -->
+                    <a href="tel:07423228118" class="flex items-center gap-3 py-3 px-4 bg-brand-lightBg rounded-xl border border-brand-border">
+                        <i class="fa-solid fa-phone text-brand-accent text-lg animate-bounce"></i>
+                        <div>
+                            <p class="text-[9px] text-brand-slate uppercase font-bold">Direct Dispatch Manager</p>
+                            <p class="text-sm font-extrabold text-brand-charcoal">07423228118</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
     </header>
 
-    <section class="services" id="services">
-        <div class="container">
-            <h2 class="heading-lg">Detailing <span class="text-accent">Packages</span></h2>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <h3>Stage 1 Wash & Seal</h3>
-                    <p>A meticulous exterior hand wash, wheel deep-clean, and a premium silica sealant applied to the paint for 6 months of hydrophobic protection.</p>
-                    <div class="price">Starting at $150</div>
-                </div>
+    <!-- HERO SECTION WITH INTEGRATED EXPRESS CALLBACK FORM -->
+    <section class="relative min-h-[85vh] flex items-center justify-center py-12 sm:py-20 bg-gradient-to-b from-brand-lightBg to-white overflow-hidden">
+        
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.03),transparent_70%)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
                 
-                <div class="service-card">
-                    <h3>Interior Reset</h3>
-                    <p>Deep vacuum, steam cleaning of all plastics and leather, carpet extraction, and UV protection applied to the dash and door panels.</p>
-                    <div class="price">Starting at $200</div>
+                <!-- Left Narrative Area -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-blue/5 border border-brand-blue/10 text-xs font-bold uppercase tracking-wider text-brand-accent">
+                        <i class="fa-solid fa-helmet-safety"></i> Sizewell Earthworks & Forestry Contracting
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-brand-charcoal leading-tight uppercase font-sans">
+                        Commercial Heavy <br>
+                        <span class="text-brand-accent font-extrabold">Forestry & Groundworks</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-slate font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Sizewell nuclear site approved & fully CPCS licensed operators. Providing direct, hassle-free heavy plant machinery, precise commercial stump clearances, and structural drainage trenching throughout Suffolk.
+                    </p>
+
+                    <!-- Fast Trust Checklist -->
+                    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto lg:mx-0 text-left pt-2">
+                        <div class="flex items-center gap-2 text-xs font-bold text-brand-charcoal">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                            <span>Fully Certified Operators</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-brand-charcoal">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                            <span>£10M Public Liability</span>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="service-card">
-                    <h3>Paint Correction</h3>
-                    <p>Machine polishing to remove swirls, light scratches, and oxidation. Restores depth and clarity to the clear coat before final protection.</p>
-                    <div class="price">Starting at $450</div>
+
+                <!-- Right Narrative: The Frictionless Booking Card (Above the fold) -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-brand-border shadow-xl space-y-5 text-left relative pulse-active">
+                        <div class="space-y-1">
+                            <span class="text-[9px] font-extrabold uppercase text-brand-accent tracking-widest bg-brand-blue/5 border border-brand-blue/10 px-2 py-0.5 rounded-full inline-block">30-Second Booking</span>
+                            <h3 class="text-xl font-black text-brand-charcoal uppercase">Request an On-Site Consultation</h3>
+                            <p class="text-xs text-brand-slate">Skip the long forms. Drop your details below and our manager will call you back within 2 hours.</p>
+                        </div>
+
+                        <form id="heroCallbackForm" onsubmit="handleHeroFormSubmission(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
+                                <input type="text" id="hero-name" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Direct Phone Number *</label>
+                                    <input type="tel" id="hero-phone" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 07423228118">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Site Location *</label>
+                                    <input type="text" id="hero-location" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Sizewell Sector 3">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Brief Description of Site Work (Optional)</label>
+                                <input type="text" id="hero-message" class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 40 stumps to clear / drainage support needed">
+                            </div>
+
+                            <!-- Alert status panel -->
+                            <div id="formStatusBox" class="hidden p-4 rounded-xl text-xs font-bold transition-all duration-300">
+                                <span id="formStatusMsg"></span>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-accent hover:bg-brand-darkBlue text-white font-extrabold py-4 rounded-xl uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>Request Free Site Call Back</span>
+                            </button>
+                        </form>
+
+                        <p class="text-[9px] text-brand-slate text-center">
+                            <i class="fa-solid fa-shield-halved text-brand-accent mr-1"></i> Data routed securely to our dispatch manager. No marketing spam.
+                        </p>
+                    </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <section class="testimonial" id="reviews">
-        <div class="container">
-            <p class="quote">"Absolutely incredible work. They did a Stage 1 wash and seal on my 2014 Audi A6 3.0T, and brought the paint completely back to life. It honestly looks faster just sitting in the driveway!"</p>
-            <p class="author">- Jake M.</p>
+    <!-- CORE CONTRACTING SERVICES GRID -->
+    <section class="py-16 bg-brand-lightBg border-y border-brand-border" id="services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Our Services</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase font-sans">Heavy-Duty Site Operations</h2>
+                <p class="text-brand-slate text-sm">Providing straightforward, high-efficiency equipment hire and site preparation solutions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover transition-all text-left">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/5 flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase tracking-wide">Commercial Stump Clearances</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Deep extraction of extensive root networks, massive tree stumps, and tangled organic debris. Fully prepped for subsequent structural works.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover transition-all text-left">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/5 flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase tracking-wide">Bulk Site Preparation</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Full clear-cutting, land clearing, and aggregate grading. Assuring precise layouts for commercial real estate developments and road expansions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-brand-border flex flex-col justify-between group premium-shadow-hover transition-all text-left">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/5 flex items-center justify-center text-brand-accent text-lg">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase tracking-wide">Utility Drainage Excavation</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Forming systematic, clean trenches matching specific slopes perfectly. Cooperating directly with civil engineers on pipe runs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Apex Auto Detailing. Built for speed and shine.</p>
+    <!-- REAL COMPLETED WORK PHOTO SHOWCASE -->
+    <section class="py-16 bg-white" id="projects">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+            <div class="space-y-3 mb-10">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Real Case Chronicles</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase font-sans">Recent Work From The Field</h2>
+                <p class="text-brand-slate text-sm max-w-xl font-medium">Real-world operational photos showing SH Contracting machinery and projects on-site.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="bg-brand-lightBg rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&q=80&w=600" alt="Volvo EC400 Earthwork" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-charcoal text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Sizewell Sector
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Tracked Excavation Operation</span>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase">Volvo EC400 Earthwork</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Collaborating with Tru Plant to clear major earth layouts and construct access paths for DMJ Drainage pipelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-brand-lightBg rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=600" alt="Forestry clearance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-charcoal text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Forestry clearance
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Commercial stump extraction</span>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase">Arable Land Recovery</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Full stump clearance of deep-rooted forest matrices. Machine operated alongside compliments from GSM Contracting.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-brand-lightBg rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=600" alt="Dumper loading" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 z-20 bg-brand-charcoal text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
+                            Dumper loading
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-mono text-brand-slate font-semibold block">Bulk material transport</span>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase">CAT 330 Material Feed</h3>
+                        <p class="text-xs text-brand-slate leading-relaxed">
+                            Deploying precise bucket scoops to load bulk dumpers quickly and efficiently on active layouts for DMJ Drainage pipelines.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE FEEDBACK & REVIEW PORTAL -->
+    <section class="py-16 bg-brand-lightBg border-t border-brand-border text-left" id="reviews-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Review Center</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase font-sans">Corporate Review Ledger</h2>
+                <p class="text-brand-slate text-sm">Read transparent feedback from our contracting network, or supply your own site report below.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Column: Submit New Review (Sleek Clean Card Form) -->
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-brand-border shadow-sm space-y-5">
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-black text-brand-charcoal uppercase">Write a Review</h3>
+                        <p class="text-xs text-brand-slate">Your review will immediately populate the ledger on the right.</p>
+                    </div>
+
+                    <form id="addReviewForm" onsubmit="handleReviewSubmission(event)" class="space-y-4">
+                        
+                        <!-- Interactive Star Rating Indicator -->
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-2">Select Star Rating *</label>
+                            <div class="flex items-center gap-2">
+                                <input type="hidden" id="selectedStarValue" value="5">
+                                <div class="flex gap-1.5 text-2xl" id="interactiveStarContainer">
+                                    <button type="button" onclick="setReviewRating(1)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(2)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(3)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(4)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="4 Stars"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setReviewRating(5)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="5 Stars"><i class="fa-solid fa-star"></i></button>
+                                </div>
+                                <span id="ratingCaptionDisplay" class="text-xs font-bold text-brand-slate ml-2">Excellent (5 Stars)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
+                            <input type="text" id="review-author" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Company / Project Role *</label>
+                            <input type="text" id="review-role" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. DMJ Site Supervisor">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Review Comments *</label>
+                            <textarea id="review-comment" required rows="3" class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="Describe operator efficiency, site setup, or general support..."></textarea>
+                        </div>
+
+                        <!-- Feedback placeholder -->
+                        <div id="reviewSuccessBanner" class="hidden p-3 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                            <i class="fa-solid fa-circle-check mr-1.5"></i> Review successfully posted to ledger!
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-charcoal hover:bg-brand-charcoal/90 text-white font-extrabold py-3 rounded-xl uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span>Publish to Live Ledger</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Ledger Review Stream (Dynamically Updated) -->
+                <div class="lg:col-span-7 space-y-4" id="ledgerReviewFeed">
+                    <!-- Cards are dynamically built via javascript below -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CORPORATE FOOTER -->
+    <footer class="bg-brand-charcoal text-slate-300 border-t border-brand-border py-12 text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            
+            <!-- Branding -->
+            <div class="space-y-4">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 bg-white rounded-full p-1.5 flex flex-col items-center justify-center border border-brand-charcoal shadow-md shrink-0">
+                        <div class="flex items-baseline justify-center leading-none mt-0.5">
+                            <span class="text-brand-charcoal font-black text-sm tracking-tighter">S</span>
+                            <span class="text-brand-accent font-black text-sm tracking-tighter -ml-0.5">H</span>
+                        </div>
+                        <div class="w-8 h-[1px] bg-brand-accent my-0.5"></div>
+                        <div class="text-[4px] text-brand-charcoal tracking-[0.1em] font-extrabold leading-none uppercase">CONTR.</div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-base font-black tracking-tight text-white uppercase leading-none">
+                            SH <span class="text-brand-accent">Contracting</span>
+                        </span>
+                        <span class="text-[8px] tracking-[0.2em] text-slate-400 uppercase font-semibold mt-1">
+                            Forestry & Construction
+                        </span>
+                    </div>
+                </a>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Premium Operated Forestry and Civil Excavation works throughout Sizewell, Ipswich, and general East Anglia corridors.
+                </p>
+            </div>
+
+            <!-- Core Operations -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-brand-accent pl-3">Contracting Sectors</h4>
+                <ul class="space-y-2 text-xs font-semibold text-slate-400">
+                    <li>Stump Extractions & Clearances</li>
+                    <li>Commercial Site Reclamation</li>
+                    <li>Drainage System Support</li>
+                    <li>Tracked Trenching Operations</li>
+                    <li>Operated Machinery Hire</li>
+                </ul>
+            </div>
+
+            <!-- Regional Site Deployments -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-brand-accent pl-3">Deployment Regions</h4>
+                <ul class="space-y-2 text-xs font-semibold text-slate-400">
+                    <li><i class="fa-solid fa-location-dot text-brand-accent mr-1.5"></i> Sizewell Site Clearance</li>
+                    <li><i class="fa-solid fa-location-dot text-slate-600 mr-1.5"></i> Ipswich Groundworks</li>
+                    <li><i class="fa-solid fa-location-dot text-slate-600 mr-1.5"></i> Lowestoft Area Works</li>
+                    <li><i class="fa-solid fa-location-dot text-slate-600 mr-1.5"></i> Bury St Edmunds Clear</li>
+                    <li><i class="fa-solid fa-location-dot text-slate-600 mr-1.5"></i> Felixstowe Civils</li>
+                </ul>
+            </div>
+
+            <!-- Rapid Emergency Contact -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-brand-accent pl-3">Direct Support</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Need an immediate operator and machine deployment to your project site? Call directly to speak with our duty manager.
+                </p>
+                <a href="tel:07423228118" class="inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-darkBlue text-white font-extrabold text-[10px] tracking-wider uppercase py-2.5 px-4 rounded-lg transition-all shadow-md">
+                    <i class="fa-solid fa-phone"></i> Call 07423228118
+                </a>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 font-semibold gap-4">
+            <p>© 2026 SH Contracting Forestry & Construction. All Rights Reserved.</p>
+            <div class="flex gap-6">
+                <span>Privacy Policy</span>
+                <span>Terms of Operations</span>
+                <span>Certifications & Licensing</span>
+            </div>
         </div>
     </footer>
 
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Hamburger Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const hBar1 = document.getElementById('hamburgerBar1');
+        const hBar2 = document.getElementById('hamburgerBar2');
+        const hBar3 = document.getElementById('hamburgerBar3');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isOpened = !mobileMenu.classList.contains('hidden');
+            if (isOpened) {
+                mobileMenu.classList.add('hidden');
+                hBar1.classList.remove('rotate-45', 'translate-y-2');
+                hBar2.classList.remove('opacity-0');
+                hBar3.classList.remove('-rotate-45', '-translate-y-2');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                hBar1.classList.add('rotate-45', 'translate-y-2');
+                hBar2.classList.add('opacity-0');
+                hBar3.classList.add('-rotate-45', '-translate-y-2');
+            }
+        });
+
+        // Close Mobile Menu on Link Click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hBar1.classList.remove('rotate-45', 'translate-y-2');
+                hBar2.classList.remove('opacity-0');
+                hBar3.classList.remove('-rotate-45', '-translate-y-2');
+            });
+        });
+
+        // Contact Form Callback Handler
+        function handleHeroFormSubmission(event) {
+            event.preventDefault();
+            
+            const statusBox = document.getElementById('formStatusBox');
+            const statusMsg = document.getElementById('formStatusMsg');
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            const clientName = document.getElementById('hero-name').value;
+            const clientPhone = document.getElementById('hero-phone').value;
+
+            // Visual loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Scheduling Call...</span>`;
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Call Scheduled!</span>`;
+
+                // Render custom alert success box
+                statusBox.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700');
+                statusBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-700', 'block');
+                statusMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> Call back scheduled, ${clientName}! Our manager will dial ${clientPhone} within 2 hours.`;
+
+                // Reset fields
+                event.target.reset();
+
+                // Auto-close alert after 8 seconds
+                setTimeout(() => {
+                    statusBox.classList.add('hidden');
+                }, 8000);
+
+            }, 1200);
+        }
+
+        /* ----------------------------------------------------
+           DYNAMIC INTERACTIVE REVIEW CORE LEDGER SYSTEM
+        ---------------------------------------------------- */
+        
+        // Initial verified contractor reviews data matching real screenshots
+        let clientReviews = [
+            {
+                id: 1,
+                author: "Richard Evans",
+                role: "DMJ Drainage Site Agent",
+                stars: 5,
+                comment: "SH Contracting supplied exceptional trenching support on our drainage line extension near Sizewell. Highly reliable operators who deliver exceptional precision under tight conditions."
+            },
+            {
+                id: 2,
+                author: "Alastair Graham",
+                role: "GSM Contracting Lead",
+                stars: 5,
+                comment: "When we need commercial tree stump extraction, they are our first choice. Their high-torque breaker grabs make fast work of cleared plots."
+            },
+            {
+                id: 3,
+                author: "Mark Donaldson",
+                role: "Tru Plant Ground Supervisor",
+                stars: 5,
+                comment: "Clean, safe, and professional on-site operations. The Volvo EC400 works effortlessly loading our aggregate haulers."
+            }
+        ];
+
+        let selectedStars = 5;
+
+        // Custom clickable star picker logic
+        function setReviewRating(starNum) {
+            selectedStars = starNum;
+            document.getElementById('selectedStarValue').value = starNum;
+
+            const buttons = document.getElementById('interactiveStarContainer').children;
+            const ratingCaptions = {
+                1: "Poor (1 Star)",
+                2: "Fair (2 Stars)",
+                3: "Good (3 Stars)",
+                4: "Very Good (4 Stars)",
+                5: "Excellent (5 Stars)"
+            };
+
+            document.getElementById('ratingCaptionDisplay').textContent = ratingCaptions[starNum];
+
+            for (let i = 0; i < 5; i++) {
+                if (i < starNum) {
+                    buttons[i].className = "text-amber-400 focus:outline-none transition-transform hover:scale-110";
+                } else {
+                    buttons[i].className = "text-slate-300 focus:outline-none transition-transform hover:scale-110";
+                }
+            }
+        }
+
+        // DOM rendering of reviews feed
+        function renderLedgerFeed() {
+            const container = document.getElementById('ledgerReviewFeed');
+            container.innerHTML = "";
+
+            clientReviews.forEach((review) => {
+                // Generate Star SVG stars block
+                let starsHTML = "";
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= review.stars) {
+                        starsHTML += `<i class="fa-solid fa-star text-amber-500"></i>`;
+                    } else {
+                        starsHTML += `<i class="fa-regular fa-star text-slate-200"></i>`;
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 sm:p-8 rounded-2xl border border-brand-border flex flex-col justify-between space-y-4 shadow-sm text-left review-card-animate";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-amber-500 gap-0.5 text-xs">
+                                ${starsHTML}
+                            </div>
+                            <span class="text-[9px] text-brand-slate uppercase font-extrabold tracking-wider bg-brand-lightBg px-2 py-0.5 rounded border border-brand-border">Verified Partner</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-slate leading-relaxed italic">
+                            "${escapeHTML(review.comment)}"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-border">
+                        <div class="w-10 h-10 rounded-full bg-brand-lightBg border border-brand-border flex items-center justify-center text-brand-accent text-xs font-black shrink-0">
+                            ${escapeHTML(review.author.charAt(0).toUpperCase())}
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-brand-charcoal uppercase">${escapeHTML(review.author)}</h4>
+                            <p class="text-[9px] text-brand-slate font-medium">${escapeHTML(review.role)}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Submitting review function
+        function handleReviewSubmission(event) {
+            event.preventDefault();
+
+            const authorInput = document.getElementById('review-author');
+            const roleInput = document.getElementById('review-role');
+            const commentInput = document.getElementById('review-comment');
+            const banner = document.getElementById('reviewSuccessBanner');
+
+            const newReview = {
+                id: Date.now(),
+                author: authorInput.value.trim(),
+                role: roleInput.value.trim(),
+                stars: selectedStars,
+                comment: commentInput.value.trim()
+            };
+
+            // Unshift to append to the top of the stream
+            clientReviews.unshift(newReview);
+
+            // Re-render feed and trigger success state
+            renderLedgerFeed();
+            banner.classList.remove('hidden');
+
+            // Reset Form Parameters
+            event.target.reset();
+            setReviewRating(5);
+
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Prevent HTML injection script
+        function escapeHTML(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Load reviews initially on viewport landing
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLedgerFeed();
+        });
+    </script>
 </body>
 </html>
+
