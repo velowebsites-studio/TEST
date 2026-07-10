@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SH Contracting | Forestry & Civil Construction Services</title>
+    <meta name="description" content="SH Contracting provides commercial forestry clearance, stump extraction, bulk site preparation, and drainage excavation across Sizewell, Ipswich, Lowestoft, Bury St Edmunds, and Felixstowe. CPCS licensed operators, £10M public liability.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SH Contracting | Forestry & Civil Construction Services">
+    <meta property="og:description" content="Commercial forestry clearance, stump extraction, site preparation, and drainage excavation throughout Suffolk. CPCS licensed operators, £10M public liability.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "SH Contracting",
+        "description": "Forestry clearance, stump extraction, bulk site preparation, and drainage excavation contractor.",
+        "telephone": "+447423228118",
+        "areaServed": ["Sizewell", "Ipswich", "Lowestoft", "Bury St Edmunds", "Felixstowe", "Suffolk"],
+        "priceRange": "Contact for quote"
+    }
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -198,24 +215,24 @@
 
                         <form id="heroCallbackForm" onsubmit="handleHeroFormSubmission(event)" class="space-y-4">
                             <div>
-                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
-                                <input type="text" id="hero-name" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
+                                <label for="hero-name" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
+                                <input type="text" id="hero-name" name="name" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
                             </div>
 
                             <div class="grid sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Direct Phone Number *</label>
-                                    <input type="tel" id="hero-phone" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 07423228118">
+                                    <label for="hero-phone" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Direct Phone Number *</label>
+                                    <input type="tel" id="hero-phone" name="phone" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 07423228118">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Site Location *</label>
-                                    <input type="text" id="hero-location" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Sizewell Sector 3">
+                                    <label for="hero-location" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Site Location *</label>
+                                    <input type="text" id="hero-location" name="location" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Sizewell Sector 3">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Brief Description of Site Work (Optional)</label>
-                                <input type="text" id="hero-message" class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 40 stumps to clear / drainage support needed">
+                                <label for="hero-message" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Brief Description of Site Work (Optional)</label>
+                                <input type="text" id="hero-message" name="message" class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3.5 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. 40 stumps to clear / drainage support needed">
                             </div>
 
                             <!-- Alert status panel -->
@@ -297,9 +314,9 @@
     <section class="py-16 bg-white" id="projects">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
             <div class="space-y-3 mb-10">
-                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Real Case Chronicles</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase font-sans">Recent Work From The Field</h2>
-                <p class="text-brand-slate text-sm max-w-xl font-medium">Real-world operational photos showing SH Contracting machinery and projects on-site.</p>
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-wider bg-brand-blue/5 border border-brand-blue/10 px-3 py-1.5 rounded-full inline-block">Our Capabilities</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase font-sans">The Kind Of Work We Do</h2>
+                <p class="text-brand-slate text-sm max-w-xl font-medium">Illustrative photos representing the type of machinery, forestry clearance, and groundworks we deliver. Ask us for project-specific references.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
@@ -307,16 +324,16 @@
                 <!-- Project 1 -->
                 <div class="bg-brand-lightBg rounded-2xl border border-brand-border overflow-hidden group hover:border-brand-accent/40 transition-all duration-300">
                     <div class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&q=80&w=600" alt="Volvo EC400 Earthwork" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&q=80&w=600" alt="Tracked excavator performing earthworks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-4 left-4 z-20 bg-brand-charcoal text-white px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider">
-                            Sizewell Sector
+                            Illustrative
                         </div>
                     </div>
                     <div class="p-6 space-y-3">
                         <span class="text-[10px] font-mono text-brand-slate font-semibold block">Tracked Excavation Operation</span>
-                        <h3 class="text-base font-bold text-brand-charcoal uppercase">Volvo EC400 Earthwork</h3>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase">Heavy Earthwork Capability</h3>
                         <p class="text-xs text-brand-slate leading-relaxed">
-                            Collaborating with Tru Plant to clear major earth layouts and construct access paths for DMJ Drainage pipelines.
+                            Tracked excavation for major earth layouts and access path construction ahead of drainage and pipeline works.
                         </p>
                     </div>
                 </div>
@@ -333,7 +350,7 @@
                         <span class="text-[10px] font-mono text-brand-slate font-semibold block">Commercial stump extraction</span>
                         <h3 class="text-base font-bold text-brand-charcoal uppercase">Arable Land Recovery</h3>
                         <p class="text-xs text-brand-slate leading-relaxed">
-                            Full stump clearance of deep-rooted forest matrices. Machine operated alongside compliments from GSM Contracting.
+                            Full stump clearance of deep-rooted forest matrices, preparing land for agricultural or development reuse.
                         </p>
                     </div>
                 </div>
@@ -348,9 +365,9 @@
                     </div>
                     <div class="p-6 space-y-3">
                         <span class="text-[10px] font-mono text-brand-slate font-semibold block">Bulk material transport</span>
-                        <h3 class="text-base font-bold text-brand-charcoal uppercase">CAT 330 Material Feed</h3>
+                        <h3 class="text-base font-bold text-brand-charcoal uppercase">Bulk Material Loading</h3>
                         <p class="text-xs text-brand-slate leading-relaxed">
-                            Deploying precise bucket scoops to load bulk dumpers quickly and efficiently on active layouts for DMJ Drainage pipelines.
+                            Precise bucket scoops loading bulk dumpers quickly and efficiently on active site layouts.
                         </p>
                     </div>
                 </div>
@@ -375,17 +392,17 @@
                 <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-brand-border shadow-sm space-y-5">
                     <div class="space-y-1">
                         <h3 class="text-lg font-black text-brand-charcoal uppercase">Write a Review</h3>
-                        <p class="text-xs text-brand-slate">Your review will immediately populate the ledger on the right.</p>
+                        <p class="text-xs text-brand-slate">Your review is saved on this device and appears in the ledger to the right. It is not yet shared with other visitors.</p>
                     </div>
 
                     <form id="addReviewForm" onsubmit="handleReviewSubmission(event)" class="space-y-4">
                         
                         <!-- Interactive Star Rating Indicator -->
                         <div>
-                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-2">Select Star Rating *</label>
+                            <label id="starRatingLabel" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-2">Select Star Rating *</label>
                             <div class="flex items-center gap-2">
                                 <input type="hidden" id="selectedStarValue" value="5">
-                                <div class="flex gap-1.5 text-2xl" id="interactiveStarContainer">
+                                <div class="flex gap-1.5 text-2xl" id="interactiveStarContainer" role="radiogroup" aria-labelledby="starRatingLabel">
                                     <button type="button" onclick="setReviewRating(1)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
                                     <button type="button" onclick="setReviewRating(2)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
                                     <button type="button" onclick="setReviewRating(3)" class="text-amber-400 focus:outline-none transition-transform hover:scale-110" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
@@ -397,17 +414,17 @@
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
+                            <label for="review-author" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Your Name *</label>
                             <input type="text" id="review-author" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. Richard Evans">
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Company / Project Role *</label>
+                            <label for="review-role" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Company / Project Role *</label>
                             <input type="text" id="review-role" required class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="e.g. DMJ Site Supervisor">
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Review Comments *</label>
+                            <label for="review-comment" class="block text-[10px] font-extrabold uppercase tracking-wider text-brand-slate mb-1">Review Comments *</label>
                             <textarea id="review-comment" required rows="3" class="w-full bg-brand-lightBg border border-brand-border focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-brand-charcoal focus:outline-none transition-all placeholder-brand-slate/40" placeholder="Describe operator efficiency, site setup, or general support..."></textarea>
                         </div>
 
@@ -501,8 +518,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 font-semibold gap-4">
             <p>© 2026 SH Contracting Forestry & Construction. All Rights Reserved.</p>
             <div class="flex gap-6">
-                <span>Privacy Policy</span>
-                <span>Terms of Operations</span>
+                <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-white transition-colors">Terms of Operations</a>
                 <span>Certifications & Licensing</span>
             </div>
         </div>
@@ -543,9 +560,14 @@
         });
 
         // Contact Form Callback Handler
+        // Submits to FormSubmit.co (no backend required) so leads actually reach an inbox.
+        // NOTE: destination email must be swapped from the placeholder below to the real
+        // business inbox, and FormSubmit requires a one-time confirmation click on first use.
+        const LEAD_DELIVERY_EMAIL = "9st5xdj7pf@privaterelay.appleid.com";
+
         function handleHeroFormSubmission(event) {
             event.preventDefault();
-            
+
             const statusBox = document.getElementById('formStatusBox');
             const statusMsg = document.getElementById('formStatusMsg');
             const submitBtn = event.target.querySelector('button[type="submit"]');
@@ -553,58 +575,55 @@
             const clientName = document.getElementById('hero-name').value;
             const clientPhone = document.getElementById('hero-phone').value;
 
-            // Visual loading state
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Scheduling Call...</span>`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Sending...</span>`;
 
-            setTimeout(() => {
+            const formData = new FormData(event.target);
+            formData.append('_subject', `New callback request from ${clientName}`);
+
+            fetch(`https://formsubmit.co/ajax/${LEAD_DELIVERY_EMAIL}`, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Delivery failed');
+                return res.json();
+            })
+            .then(() => {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Call Scheduled!</span>`;
 
-                // Render custom alert success box
                 statusBox.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700');
                 statusBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-700', 'block');
                 statusMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> Call back scheduled, ${clientName}! Our manager will dial ${clientPhone} within 2 hours.`;
 
-                // Reset fields
                 event.target.reset();
+            })
+            .catch(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-phone"></i> <span>Request Free Site Call Back</span>`;
 
-                // Auto-close alert after 8 seconds
+                statusBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+                statusBox.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-700', 'block');
+                statusMsg.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Something went wrong sending your request. Please call us directly on <a href="tel:07423228118" class="underline font-extrabold">07423228118</a>.`;
+            })
+            .finally(() => {
                 setTimeout(() => {
                     statusBox.classList.add('hidden');
                 }, 8000);
-
-            }, 1200);
+            });
         }
 
         /* ----------------------------------------------------
            DYNAMIC INTERACTIVE REVIEW CORE LEDGER SYSTEM
         ---------------------------------------------------- */
         
-        // Initial verified contractor reviews data matching real screenshots
-        let clientReviews = [
-            {
-                id: 1,
-                author: "Richard Evans",
-                role: "DMJ Drainage Site Agent",
-                stars: 5,
-                comment: "SH Contracting supplied exceptional trenching support on our drainage line extension near Sizewell. Highly reliable operators who deliver exceptional precision under tight conditions."
-            },
-            {
-                id: 2,
-                author: "Alastair Graham",
-                role: "GSM Contracting Lead",
-                stars: 5,
-                comment: "When we need commercial tree stump extraction, they are our first choice. Their high-torque breaker grabs make fast work of cleared plots."
-            },
-            {
-                id: 3,
-                author: "Mark Donaldson",
-                role: "Tru Plant Ground Supervisor",
-                stars: 5,
-                comment: "Clean, safe, and professional on-site operations. The Volvo EC400 works effortlessly loading our aggregate haulers."
-            }
-        ];
+        // Reviews start empty — no fabricated testimonials. Submissions persist to this
+        // browser's localStorage only; they are not shared with other visitors. A shared,
+        // moderated review feed requires a real backend and is not implemented here.
+        const REVIEWS_STORAGE_KEY = "shContractingReviews";
+        let clientReviews = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
 
         let selectedStars = 5;
 
@@ -638,6 +657,15 @@
             const container = document.getElementById('ledgerReviewFeed');
             container.innerHTML = "";
 
+            if (clientReviews.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl border border-dashed border-brand-border text-center text-brand-slate text-sm">
+                        No reviews yet. Be the first to leave feedback.
+                    </div>
+                `;
+                return;
+            }
+
             clientReviews.forEach((review) => {
                 // Generate Star SVG stars block
                 let starsHTML = "";
@@ -657,7 +685,7 @@
                             <div class="flex text-amber-500 gap-0.5 text-xs">
                                 ${starsHTML}
                             </div>
-                            <span class="text-[9px] text-brand-slate uppercase font-extrabold tracking-wider bg-brand-lightBg px-2 py-0.5 rounded border border-brand-border">Verified Partner</span>
+                            <span class="text-[9px] text-brand-slate uppercase font-extrabold tracking-wider bg-brand-lightBg px-2 py-0.5 rounded border border-brand-border">Site Feedback</span>
                         </div>
                         <p class="text-xs sm:text-sm text-brand-slate leading-relaxed italic">
                             "${escapeHTML(review.comment)}"
@@ -696,6 +724,7 @@
 
             // Unshift to append to the top of the stream
             clientReviews.unshift(newReview);
+            localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(clientReviews));
 
             // Re-render feed and trigger success state
             renderLedgerFeed();
