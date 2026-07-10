@@ -1,0 +1,14 @@
+{
+  "name": "sh-contracting-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SH Contracting marketing site build tooling",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o assets/css/main.css --minify",
+    "build:pages": "node build.js",
+    "build": "npm run build:css && npm run build:pages"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3"
+  }
+}

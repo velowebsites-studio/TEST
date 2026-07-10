@@ -1,0 +1,86 @@
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- TOP OPERATIONAL ANNOUNCEMENT BAR -->
+    <div class="bg-brand-ink text-white py-2.5 px-4 text-center text-xs font-semibold tracking-wider relative z-50">
+        <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+            ACTIVE OPERATIONS: FOREST CLEARANCE & EARTHWORKS THROUGHOUT SIZEWELL & REGIONAL SUFFOLK
+        </span>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+
+                <!-- Logo Mark -->
+                <a href="{{BASE}}index.html" class="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 bg-brand-ink rounded-full p-1.5 flex flex-col items-center justify-center border border-brand-charcoal shadow-md shrink-0">
+                        <div class="flex items-baseline justify-center leading-none mt-1">
+                            <span class="text-white font-extrabold text-lg sm:text-xl tracking-tighter">S</span>
+                            <span class="text-brand-accent font-extrabold text-lg sm:text-xl tracking-tighter -ml-0.5">H</span>
+                        </div>
+                        <div class="w-8 sm:w-10 h-[1.5px] bg-brand-accent my-0.5"></div>
+                        <div class="text-[4px] sm:text-[5px] text-slate-300 tracking-[0.12em] font-bold leading-none uppercase">CONTR.</div>
+                        <div class="text-[3px] sm:text-[4px] text-brand-accent tracking-[0.05em] font-extrabold leading-none mt-0.5">FORESTRY</div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-2xl font-display font-extrabold tracking-tight text-brand-charcoal uppercase leading-none">
+                            SH <span class="text-brand-accent">Contracting</span>
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] tracking-[0.25em] text-brand-slate uppercase font-semibold mt-1">
+                            Forestry & Construction
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 ml-auto" aria-label="Primary">
+                    <a href="{{BASE}}index.html#services" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Services</a>
+                    <a href="{{BASE}}index.html#about" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">About Us</a>
+                    <a href="{{BASE}}index.html#areas" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Areas We Cover</a>
+                    <a href="{{BASE}}index.html#projects" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Recent Work</a>
+                    <a href="{{BASE}}index.html#reviews-section" class="text-xs font-bold tracking-wider text-brand-slate hover:text-brand-accent transition-colors uppercase">Client Ledger</a>
+                    <a href="tel:07423228118" class="inline-flex items-center gap-2 bg-brand-ink hover:bg-brand-charcoal text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3 rounded-xl transition-all shadow-md">
+                        <i class="fa-solid fa-phone text-brand-accent" aria-hidden="true"></i> 07423228118
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="flex items-center lg:hidden ml-auto">
+                    <button id="mobileMenuButton" class="p-2 text-brand-slate hover:text-brand-charcoal focus:outline-none" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobileMenu">
+                        <div class="w-6 h-5 flex flex-col justify-between relative">
+                            <span class="w-full h-0.5 bg-current rounded-full transition-transform duration-300" id="hamburgerBar1"></span>
+                            <span class="w-full h-0.5 bg-current rounded-full transition-opacity duration-300" id="hamburgerBar2"></span>
+                            <span class="w-full h-0.5 bg-current rounded-full transition-transform duration-300" id="hamburgerBar3"></span>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-brand-border absolute w-full left-0 transition-all duration-300 shadow-lg z-30">
+            <div class="px-4 pt-4 pb-6 space-y-2 text-left">
+                <a href="{{BASE}}index.html#services" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Contracting Services</a>
+                <a href="{{BASE}}index.html#about" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">About Our Business</a>
+                <a href="{{BASE}}index.html#areas" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Areas We Cover</a>
+                <a href="{{BASE}}index.html#projects" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Recent Projects</a>
+                <a href="{{BASE}}index.html#reviews-section" class="block py-3 px-4 rounded-xl text-sm font-bold text-brand-slate hover:text-brand-charcoal hover:bg-brand-lightBg transition-all">Client Ledger</a>
+
+                <div class="pt-4 border-t border-brand-border flex flex-col gap-3">
+                    <a href="tel:07423228118" class="flex items-center gap-3 py-3 px-4 bg-brand-lightBg rounded-xl border border-brand-border">
+                        <i class="fa-solid fa-phone text-brand-accent text-lg animate-bounce" aria-hidden="true"></i>
+                        <div>
+                            <p class="text-[9px] text-brand-slate uppercase font-bold">Direct Dispatch Manager</p>
+                            <p class="text-sm font-extrabold text-brand-charcoal">07423228118</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">

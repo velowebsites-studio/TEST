@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://velowebsites-studio.github.io/TEST/sitemap.xml
